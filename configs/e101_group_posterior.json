@@ -1,0 +1,14 @@
+{
+  "experiment_id": "e101_confirmed_group_posterior_ensemble",
+  "feature_groups": [
+    ["bmi", "sleep_quality"],
+    ["bmi"],
+    ["smoking_alcohol"]
+  ],
+  "smoothing": 5.0,
+  "expert_weight": 0.02,
+  "seeds": [17, 42, 73],
+  "n_splits": 7,
+  "baseline_oof_balanced_accuracy": 0.9509177866900421,
+  "fixed_oof_balanced_accuracy": 0.9509382730093515
+}

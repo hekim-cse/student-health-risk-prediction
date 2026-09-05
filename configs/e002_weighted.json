@@ -1,0 +1,9 @@
+{
+  "experiment_id": "e002_catboost_sqrt_inverse_frequency",
+  "class_weight_alpha": 0.5,
+  "n_splits": 5,
+  "random_seed": 42,
+  "iterations": 1500,
+  "depth": 8,
+  "learning_rate": 0.05
+}

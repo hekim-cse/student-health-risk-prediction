@@ -1,0 +1,7 @@
+{
+  "experiment_id": "e057_generalization_model",
+  "method": "0.99 * (0.60 * RealMLP + 0.40 * prior-corrected FT-Transformer) + 0.01 * CatBoost",
+  "oof_balanced_accuracy": 0.9509177866900421,
+  "public_leaderboard_score": 0.95099,
+  "note": "외부 확률 산출물은 공개하지 않으며, 앙상블 수식과 검증 결과만 기록합니다."
+}

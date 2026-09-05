@@ -1,0 +1,32 @@
+# 대회 데이터와 Kaggle 인증 정보
+data/
+kaggle.json
+.env
+
+# 실험 산출물
+artifacts/
+outputs/
+*.npy
+*.npz
+*.csv
+!reports/experiment_summary.csv
+*.joblib
+*.pkl
+*.cbm
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# 모델별 로그
+catboost_info/
+lightning_logs/
+wandb/
+
+# 운영체제·편집기
+.DS_Store
+.idea/
+.vscode/

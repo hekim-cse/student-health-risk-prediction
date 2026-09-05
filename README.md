@@ -21,7 +21,53 @@
 
 ## 프로젝트 공개 범위
 
-이 저장소는 Kaggle Playground Series S6E7 학생 건강 위험 예측 프로젝트의 실험 내용을 채용 포트폴리오용으로 정리한 공개 요약본입니다. 대회 데이터, 제출 파일, 학습 가중치, 원본 소스 코드, 팀 내부 자료는 포함하지 않습니다.
+이 저장소는 Kaggle Playground Series S6E7 학생 건강 위험 예측 프로젝트의 실험 내용을 채용 포트폴리오용으로 정리한 공개본입니다. 스키마 검증, 불균형 가중치, OOF 학습, 확률 검증, Group Posterior 앙상블 등 핵심 로직은 재구성해 공개했습니다. 대회 데이터, 제출 파일, 학습 가중치, 외부 모델 확률, 팀 내부 자료는 포함하지 않습니다.
+
+## 공개 코드 구성
+
+```text
+├── src/student_health/
+│   ├── schema.py       # 입력 열·ID·목표 클래스 검증
+│   ├── weights.py      # 제곱근 역빈도 Class weight
+│   ├── metrics.py      # Balanced Accuracy와 확률 검증
+│   ├── experiment.py   # CatBoost 5-Fold OOF 실행기
+│   └── ensemble.py     # 확률 Blend와 Cross-fitted Group Posterior
+├── scripts/
+│   └── run_experiment.py
+├── configs/            # E001·E002 실행 설정, E057·E101 감사 기록
+├── reports/            # 대표 실험 결과표
+├── docs/               # 데이터 준비와 실험 설명
+└── tests/              # 합성 입력 기반 검증 테스트
+```
+
+## 실행 방법
+
+Python 3.10 이상 환경에서 실행합니다.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -e .
+```
+
+[데이터 준비 안내](docs/DATA.md)에 따라 Kaggle에서 직접 내려받은 파일을 `data/raw/`에 배치합니다.
+
+```bash
+python scripts/run_experiment.py \
+  --data-dir data/raw \
+  --config configs/e002_weighted.json \
+  --output-dir artifacts/e002_weighted
+```
+
+생성되는 `submission.csv`, OOF 확률, 모델 산출물은 모두 Git 추적에서 제외됩니다.
+
+테스트는 대회 데이터 없이 합성 입력만으로 실행됩니다.
+
+```bash
+python -m pip install -r requirements-dev.txt
+pytest -q
+```
 
 ## 문제 정의
 
@@ -112,4 +158,4 @@ E101은 E057보다 약 **0.0020%p** 높았습니다. 차이가 매우 작기 때
 
 ---
 
-이 저장소는 채용 포트폴리오를 위한 공개 요약본입니다. 원본 데이터·구현 코드·제출 파일·학습 모델은 포함하지 않습니다.
+이 저장소는 채용 포트폴리오를 위한 선별 공개본입니다. 원본 데이터·제출 파일·학습 모델·외부 모델 확률·팀 내부 자료는 포함하지 않습니다.

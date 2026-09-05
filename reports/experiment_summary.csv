@@ -1,0 +1,5 @@
+experiment_id,change,oof_balanced_accuracy,public_lb,interpretation
+E001,CatBoost native missing without class weights,0.8727679,,불균형 보정 전 기준선
+E002,E001 plus square-root inverse-frequency class weights,0.9411009,,동일 구조에서 6.8333%p 개선
+E057,RealMLP and FT-Transformer blend plus 1% CatBoost,0.9509178,0.95099,일반화 중심 제출
+E101,E057 plus cross-fitted group posterior expert,0.9509383,,E057 대비 0.0020%p의 작은 개선
