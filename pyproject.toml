@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "student-health-risk-portfolio"
+name = "student-health-risk-prediction"
 version = "0.1.0"
 description = "불균형 학생 건강 위험 예측 실험의 공개 포트폴리오 코드"
 requires-python = ">=3.10"
