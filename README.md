@@ -6,6 +6,19 @@
 [![Rows](https://img.shields.io/badge/Training_Rows-690%2C088-6A5ACD)](#problem)
 [![OOF](https://img.shields.io/badge/Best_OOF_Balanced_Accuracy-95.09%25-2E8B57)](#results)
 
+## 한눈에 보기
+
+69만 건 규모의 3-class 불균형 표형 데이터에서 **결측 처리·class weighting·교차검증·앙상블**을 비교하고, 리더보드 점수와 일반화 성능을 분리해 관리한 프로젝트입니다.
+
+- 학습 데이터 **690,088행·13개 특성·3개 클래스**
+- 5-Fold OOF Balanced Accuracy **87.28% → 95.09%, +7.81%p**
+- Class weighting 통제 실험만으로 **+6.83%p** 개선
+- CatBoost·XGBoost·LightGBM·RealMLP·FT-Transformer·TabM 비교
+- OOF 기반 blending·routing·stacking과 multi-seed 안정성 검증
+- 29-row Public-LB 보정 결과는 일반화 모델과 별도로 기록
+
+> **이력서 요약:** 69만 건 규모의 3-class 불균형 학생 건강 데이터에서 class weighting·결측 처리·교차검증·앙상블을 비교해 5-Fold OOF Balanced Accuracy를 87.28%에서 95.09%로 7.81%p 개선했습니다.
+
 ## Overview
 
 This portfolio page summarizes my experiment track for the Kaggle Playground Series S6E7 student-health-risk prediction task. The goal is to classify students into three health-risk groups from lifestyle and health indicators.
