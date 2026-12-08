@@ -220,9 +220,9 @@ E025의 XGBoost 예측 확률과 E022의 다중 Seed CatBoost 예측 확률을 �
 
 E025의 마스킹 증강 및 특성 구성을 유지하면서 반복되는 입력값의 클래스 분포를 활용하는 Exact-value Target Encoding을 추가했습니다.
 
-Target Encoding 과정에서 학습 행 자신의 정답이나 외부 검증 Fold의 정답을 직접 참조하지 않도록 외부 7-fold와 내부 5-fold 인코딩을 분리했습니다.
+Target Encoding 과정에서 학습 행 자신의 정답이나 외부 검증 Fold의 정답을 직접 참조하지 않도록 외부 7-fold와 내부 OOF 인코딩을 분리했습니다.
 
-외부 학습 Fold의 원본 행에 catstat의 내부 5-fold OOF Target Encoding을 적용했습니다. 각 학습 행은 해당 내부 검증 Fold를 제외한 학습 데이터의 클래스 통계를 사용해 인코딩했습니다.
+외부 학습 Fold의 원본 행에 catstat의 내부 OOF Target Encoding을 적용했습니다. 각 학습 행은 해당 내부 검증 Fold를 제외한 학습 데이터의 클래스 통계를 사용해 인코딩했습니다.
 
 외부 검증 및 Test 데이터에는 외부 학습 Fold에서 학습한 매핑만 적용했습니다.
 
@@ -230,7 +230,7 @@ Target Encoding 과정에서 학습 행 자신의 정답이나 외부 검증 Fol
 
 | 데이터 구분 | Target Encoding 처리 방식 |
 |---|---|
-| 원본 학습 행 | 내부 5-fold OOF 인코딩 |
+| 원본 학습 행 | 내부 OOF 인코딩 |
 | 마스킹 증강 행 | Target Encoding 특성 39개를 NaN으로 유지 |
 | 외부 검증 행 | 외부 학습 Fold의 매핑 적용 |
 | Test 행 | 외부 학습 Fold의 매핑 적용 |
@@ -239,7 +239,7 @@ Target Encoding 과정에서 학습 행 자신의 정답이나 외부 검증 Fol
 
 ```mermaid
 flowchart LR
-    A["외부 학습 Fold"] --> B["내부 5-fold OOF"]
+    A["외부 학습 Fold"] --> B["내부 OOF"]
     A --> C["마스킹 증강"]
     B --> D["원본 행 TE"]
     C --> E["증강 행 TE 제외"]
